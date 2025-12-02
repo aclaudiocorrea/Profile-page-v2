@@ -2,6 +2,33 @@ import React, { useState, useImperativeHandle, forwardRef } from 'react';
 import ModalDialog from '../modalDialog/modalDialog';
 import ProfileThumb from "../../ui/thumb";
 
+const ACTIONS = {
+    'adicionar-amigo': async (data) => fetch('/api/adicionar-amigo', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userId: data.userId })
+    }),
+    'adicionar-fa': async (data) => fetch('/api/adicionar-fa', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userId: data.userId })
+    }),
+    'apadrinhar': async (data) => fetch('/api/apadrinhar', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userId: data.userId })
+    }),
+    'denunciar': async (data) => fetch('/api/denunciar', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userId: data.userId, motivo: data.motivo || 'Comportamento inadequado' })
+    }),
+    'bloquear': async (data) => fetch('/api/bloquear', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userId: data.userId })
+    }),
+    'enviar-recado': async (data) => fetch('/api/enviar-recado', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userId: data.userId, mensagem: data.mensagem })
+    }),
+    'deletar-foto': async (data) => fetch(`/api/fotos/${data.photoId}`, {
+        method: 'DELETE', headers: { 'Content-Type': 'application/json' }
+    }),
+    'alterar-privacidade': async (data) => fetch(`/api/fotos/${data.photoId}/privacidade`, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ privacidade: data.privacidade })
+    }),
+};
+
 const ModalService = forwardRef((props, ref) => {
 
     const [modal, setModal] = useState({
@@ -30,105 +57,18 @@ const ModalService = forwardRef((props, ref) => {
 
     // Função universal de confirmação
     const handleModalConfirm = async () => {
-
         setModal(prev => ({ ...prev, isLoading: true }));
-
         try {
             const { type, data } = modal;
-            let response;
-
-            switch (type) {
-                case 'adicionar-amigo':
-                    response = await fetch('/api/adicionar-amigo', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ userId: data.userId })
-                    });
-                    break;
-
-                case 'adicionar-fa':
-                    response = await fetch('/api/adicionar-fa', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ userId: data.userId })
-                    });
-                    break;
-
-                case 'apadrinhar':
-                    response = await fetch('/api/apadrinhar', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ userId: data.userId })
-                    });
-                    break;
-
-                case 'denunciar':
-                    response = await fetch('/api/denunciar', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            userId: data.userId,
-                            motivo: data.motivo || 'Comportamento inadequado'
-                        })
-                    });
-                    break;
-
-                case 'bloquear':
-                    response = await fetch('/api/bloquear', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ userId: data.userId })
-                    });
-                    break;
-
-                case 'enviar-recado':
-                    response = await fetch('/api/enviar-recado', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            userId: data.userId,
-                            mensagem: data.mensagem
-                        })
-                    });
-                    break;
-
-                case 'deletar-foto':
-                    response = await fetch(`/api/fotos/${data.photoId}`, {
-                        method: 'DELETE',
-                        headers: { 'Content-Type': 'application/json' }
-                    });
-                    break;
-
-                case 'alterar-privacidade':
-                    response = await fetch(`/api/fotos/${data.photoId}/privacidade`, {
-                        method: 'PATCH',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ privacidade: data.privacidade })
-                    });
-                    break;
-
-                // removido caso duplicado 'enviar-recado'
-
-                default:
-                    throw new Error(`Tipo de modal não configurado: ${type}`);
-            }
-
-            if (!response?.ok) {
-                throw new Error('Erro na requisição');
-            }
-
+            const action = ACTIONS[type];
+            if (!action) throw new Error(`Tipo de modal não configurado: ${type}`);
+            const response = await action(data);
+            if (!response?.ok) throw new Error('Erro na requisição');
             closeModal();
-
-            if (data.onSuccess) {
-                data.onSuccess();
-            }
-
+            data.onSuccess && data.onSuccess();
         } catch (error) {
             console.error('Erro na confirmação:', error);
-
-            if (modal.data.onError) {
-                modal.data.onError(error);
-            }
+            modal.data?.onError && modal.data.onError(error);
         } finally {
             setModal(prev => ({ ...prev, isLoading: false }));
         }
