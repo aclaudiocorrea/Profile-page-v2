@@ -11,7 +11,7 @@ import {
 }
     from "react-icons/ri";
 
-import TabsNavContent from "./TabsNavContent";
+import TabsNavContent from "./TabsController/TabsNavContent";
 import ButtonPadrao from "./ui/buttonPadrao";
 import Dropdown from "./ui/dropdown";
 import Compatibilidade from "./ui/barraCompatibilidade";

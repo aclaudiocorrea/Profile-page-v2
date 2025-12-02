@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { RiShieldUserLine, RiUserStarLine, RiUserAddLine } from 'react-icons/ri';
-import DataService from '../services/data-services';
+import DataService from '../services/data-services-v2.jsx';
 
 const PadrinhoseCertificadores = ({ userId = 1 }) => {
 

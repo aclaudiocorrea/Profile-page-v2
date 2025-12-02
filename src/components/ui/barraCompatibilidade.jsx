@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { compatibilidade } from '../services/data-services';
+import { compatibilidade } from '../services/data-services-v2.jsx';
 
 const CompatibilityBar = ({ userId = 1, className = '' }) => {
 
