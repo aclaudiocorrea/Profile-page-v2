@@ -87,19 +87,18 @@ const ModalService = forwardRef((props, ref) => {
                 content: (
                     <div className="space-y-4">
                         <p>Deseja adicionar este usuário à sua lista de amigos?</p>
-                        {/* <UserPreview userData={data} /> */}
-                        <ProfileThumb
-                            profileImage="https://randomuser.me/api/portraits/thumb/men/9.jpg"
-                            name="Nome do Usuário"
-                            idadeEle={51}
-                            idadeEla={48}
-                            local="Rio de Janeiro/RJ"
-                            onlineInfo="Online agora a 100 mt de você"
-                            position="absolute"
-                            top={-30}
-                            left={8}
-                            imageClass="shadow-lg" // classes extras opcionais
-                        />
+                        <div className="flex items-center gap-3">
+                            <ProfileThumb
+                                profileImage="https://randomuser.me/api/portraits/thumb/men/9.jpg"
+                                name="Nome do Usuário"
+                                idadeEle={51}
+                                idadeEla={48}
+                                local="Rio de Janeiro/RJ"
+                                onlineInfo="Online agora a 100 mt de você"
+                                position="static"
+                                imageClass="shadow-lg"
+                            />
+                        </div>
                     </div>
                 )
             },
@@ -111,19 +110,18 @@ const ModalService = forwardRef((props, ref) => {
                 content: (
                     <div className="space-y-4">
                         <p>Deseja adicionar este usuário à sua lista de fãs?</p>
-                        {/* <UserPreview userData={data} /> */}
-                        <ProfileThumb
-                            profileImage="https://randomuser.me/api/portraits/thumb/men/9.jpg"
-                            name="Nome do Usuário"
-                            idadeEle={51}
-                            idadeEla={48}
-                            local="Rio de Janeiro/RJ"
-                            onlineInfo="Online agora a 100 mt de você"
-                            position="absolute"
-                            top={-30}
-                            left={8}
-                            imageClass="shadow-lg" // classes extras opcionais
-                        />
+                        <div className="flex items-center gap-3">
+                            <ProfileThumb
+                                profileImage="https://randomuser.me/api/portraits/thumb/men/9.jpg"
+                                name="Nome do Usuário"
+                                idadeEle={51}
+                                idadeEla={48}
+                                local="Rio de Janeiro/RJ"
+                                onlineInfo="Online agora a 100 mt de você"
+                                position="static"
+                                imageClass="shadow-lg"
+                            />
+                        </div>
                     </div>
                 )
             },
@@ -140,19 +138,18 @@ const ModalService = forwardRef((props, ref) => {
                                 Esta ação dará credibilidade adicional ao perfil e será visível para outros usuários.
                             </p>
                         </div>
-                        {/* <UserPreview userData={data} /> */}
-                        <ProfileThumb
-                            profileImage="https://randomuser.me/api/portraits/thumb/men/9.jpg"
-                            name="Nome do Usuário"
-                            idadeEle={51}
-                            idadeEla={48}
-                            local="Rio de Janeiro/RJ"
-                            onlineInfo="Online agora a 100 mt de você"
-                            position="absolute"
-                            top={-30}
-                            left={8}
-                            imageClass="shadow-lg" // classes extras opcionais
-                        />
+                        <div className="flex items-center gap-3">
+                            <ProfileThumb
+                                profileImage="https://randomuser.me/api/portraits/thumb/men/9.jpg"
+                                name="Nome do Usuário"
+                                idadeEle={51}
+                                idadeEla={48}
+                                local="Rio de Janeiro/RJ"
+                                onlineInfo="Online agora a 100 mt de você"
+                                position="static"
+                                imageClass="shadow-lg"
+                            />
+                        </div>
                     </div>
                 )
             },

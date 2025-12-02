@@ -30,3 +30,9 @@
 - Evitar `position: absolute` no corpo da modal para componentes de preview.
 - Usar classes utilitárias para transições e hover nos botões de confirmação.
 
+## Remoção de CSS global e uso de utilitários
+
+- Regras genéricas em `style.css` para `.modal-body` foram removidas.
+- O alinhamento passa a ser feito diretamente nos conteúdos com Tailwind:
+  - `flex items-center gap-3` para alinhar thumb e textos.
+  - `position="static"` no `ProfileThumb` quando exibido dentro de modais.
