@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.modal-body [style*="position: absolute"] {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+}
+
+/* Forçar alinhamento horizontal da thumb e textos dentro das modais */
+.modal-body .relative {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-body .relative > div + div {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
