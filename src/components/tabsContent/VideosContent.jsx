@@ -4,7 +4,6 @@ import { RiPlayFill, RiEyeFill } from 'react-icons/ri';
 const VideosContent = ({ data }) => (
     <div className="space-y-6 p-4">
         <h3 className="text-sm font-semibold text-gray-700 mb-4">Vídeos</h3>
-
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {data.videos.map(video => (
                 <div key={video.id} className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow">
@@ -13,9 +12,7 @@ const VideosContent = ({ data }) => (
                         <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
                             <RiPlayFill className="w-8 h-8 text-white" />
                         </div>
-                        <div className="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">
-                            {video.duration}
-                        </div>
+                        <div className="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">{video.duration}</div>
                     </div>
                     <div className="p-3">
                         <div className="flex items-start space-x-2 mb-2">
@@ -29,8 +26,6 @@ const VideosContent = ({ data }) => (
                                         <RiEyeFill className="w-3 h-3" />
                                         <span>{video.views}</span>
                                     </span>
-                                    {/* <span>•</span> */}
-                                    {/* <span>{video.category}</span> */}
                                 </div>
                             </div>
                         </div>

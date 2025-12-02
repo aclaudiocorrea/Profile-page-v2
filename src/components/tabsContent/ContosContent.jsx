@@ -5,11 +5,8 @@ const ContosContent = ({ data }) => (
     <div className="space-y-4 p-4">
         <div className="flex justify-between items-center mb-6">
             <h3 className="text-sm font-semibold text-gray-700">Histórias</h3>
-            <div className="text-xs text-gray-500">
-                {data.stats.totalStories} histórias • {data.stats.totalReads} leituras
-            </div>
+            <div className="text-xs text-gray-500">{data.stats.totalStories} histórias • {data.stats.totalReads} leituras</div>
         </div>
-
         {data.stories.map(story => (
             <div key={story.id} className="bg-white border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">
                 <div className="flex items-start space-x-3">
