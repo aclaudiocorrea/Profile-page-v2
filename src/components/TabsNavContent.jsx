@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import PerfilService from './perfilService';
+import DataService from './services/data-services-v2.jsx';
 import { RiArrowLeftSLine, RiArrowRightSLine } from 'react-icons/ri';
 import TabContentRenderer from './TabContentRenderer';
 
@@ -82,19 +82,60 @@ const TabsNavContent = ({
         setError(null);
 
         try {
-            // console.log(`Carregando dados da aba: ${item}`);
-            const response = await PerfilService.getTabData(item);
+            let data = null;
 
-            if (response.success) {
-                setTabData(response.data);
-                // console.log(`Dados carregados para ${item}:`, response.data);
+            switch (item) {
+                case 'Sobre': {
+                    data = await DataService.aboutData(1);
+                    break;
+                }
+                case 'Fotos': {
+                    // Componente de Fotos busca internamente; manter vazio
+                    data = {};
+                    break;
+                }
+                case 'Vídeos': {
+                    const videos = await DataService.videos(1);
+                    data = { videos };
+                    break;
+                }
+                case 'contos': {
+                    data = { stories: [], stats: { totalStories: 0, totalReads: 0 } };
+                    break;
+                }
+                case 'Recados': {
+                    const messages = await DataService.messages(1);
+                    const unreadCount = messages.filter(m => !m.isRead).length;
+                    data = { messages, stats: { unreadCount } };
+                    break;
+                }
+                case 'Amigos': {
+                    const amigos = await DataService.amigos(1);
+                    const friends = (amigos.items || []).map(f => ({
+                        id: f.id,
+                        name: f.name,
+                        avatar: f.avatar,
+                        isOnline: f.isOnline,
+                        bio: f.bio || '',
+                        mutualFriends: f.mutualFriends || 0,
+                        friendSince: f.friendSince || '',
+                        category: f.category || ''
+                    }));
+                    data = { friends, stats: { onlineFriends: amigos.online || 0, totalFriends: amigos.total || friends.length } };
+                    break;
+                }
+                default: {
+                    data = null;
+                }
+            }
+
+            if (data === null) {
+                setError('Dados não disponíveis');
             } else {
-                setError(response.error || 'Erro ao carregar dados');
-                // console.error('Erro na resposta:', response.error);
+                setTabData(data);
             }
         } catch (error) {
             setError('Erro ao carregar dados da aba');
-            // console.error('Erro ao carregar dados:', error);
         } finally {
             setLoading(false);
         }

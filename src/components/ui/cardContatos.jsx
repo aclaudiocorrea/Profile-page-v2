@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import InfoCard from "./InfoCard";
-import { contatos } from "../services/data-services"; // seu service
+import { contatos } from "../services/data-services-v2.jsx";
 import { RiMailFill, RiWhatsappFill, RiSkypeFill, RiTwitterXFill } from "react-icons/ri";
 
 const CardContatos = ({ id, className = "", titulo, variant }) => {

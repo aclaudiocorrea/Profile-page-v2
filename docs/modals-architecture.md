@@ -106,15 +106,9 @@ modalRef.current?.openModal('denunciar', { userId, onSuccess: () => {/* ... */} 
 - Em sucesso: `closeModal()` e `data.onSuccess?.()`.
 - Em erro: `console.error` e `modal.data?.onError(error)`.
 
-## Remoção do ponteModal e padrão único
-
-- A implementação local `ponteModal` foi removida para evitar duplicação de estado e UI.
-- A `ModalDialog` deve ser renderizada apenas pelo `ModalService`.
-- Os componentes acionam modais via `ref` exposto por `ModalService`.
-
 ### Como renderizar
-- Renderize o `ModalService` uma única vez no componente de página/contêiner.
-- Exemplo: `src/components/perfil-midia.jsx:409`.
+- Renderize o `ModalService` uma única vez no componente de página/container.
+- Exemplo: `src/components/perfil-midia.jsx`, `linha 409`.
 
 ### Como abrir
 ```jsx

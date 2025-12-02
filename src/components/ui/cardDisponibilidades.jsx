@@ -24,7 +24,7 @@
 
 import React, { useEffect, useState } from "react";
 import InfoCard from "./InfoCard";
-import { disponibilidades } from "../services/data-services";
+import { disponibilidades } from "../services/data-services-v2.jsx";
 import { RiCheckboxCircleFill } from "react-icons/ri"; // ícone do título
 // import { faBullseye } from "@fortawesome/free-solid-svg-icons";
 

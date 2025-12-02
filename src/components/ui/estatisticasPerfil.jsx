@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { profileStats as fetchProfileStats } from "../services/data-services";
+import { profileStats as fetchProfileStats } from "../services/data-services-v2.jsx";
 import { RiCalendarCheckLine, RiEyeFill, RiLoginCircleFill, RiTimeFill } from "react-icons/ri";
 
 const ProfileStats = ({ id, className = "" }) => {
